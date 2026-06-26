@@ -1,0 +1,486 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Machine Maintenance Record — All‑in‑One v9.5</title>
+<style>
+  /* ============ THEME TOKENS (overridable) ============ */
+  :root{
+    --mode:auto; /* auto | light | dark */
+    --accent:#60a5fa; /* default brand */
+    --accent2:#a78bfa; --accent3:#22d3ee;
+  }
+  /* computed palette */
+  :root{
+    --bg: #0b1220; --surface:#0f172a; --ink:#e5e7eb; --muted:#9ca3af; --line:#22304a; --shadow:0 10px 30px rgba(2,6,23,.45), 0 1px 0 rgba(255,255,255,.04) inset;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg: #f1f5f9; --surface:#ffffff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --shadow:0 10px 30px rgba(2,6,23,.08), 0 1px 0 rgba(255,255,255,.9) inset; }
+  }
+  [data-theme="light"]{ --bg:#f1f5f9; --surface:#ffffff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --shadow:0 10px 30px rgba(2,6,23,.08), 0 1px 0 rgba(255,255,255,.9) inset; }
+  [data-theme="dark"]{ --bg:#0b1220; --surface:#0f172a; --ink:#e5e7eb; --muted:#9ca3af; --line:#22304a; --shadow:0 10px 30px rgba(2,6,23,.45), 0 1px 0 rgba(255,255,255,.04) inset; }
+
+  :root{ --brand: linear-gradient(90deg,var(--accent) 0%,var(--accent2) 45%,var(--accent3) 100%); }
+
+  /* ============ GLOBAL ============ */
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font:14px/1.5 ui-sans-serif,system-ui,Segoe UI,Roboto,Arial;color:var(--ink);background:
+    radial-gradient(1200px 800px at 10% -10%, color-mix(in oklab, var(--accent) 20%, transparent), transparent 60%),
+    radial-gradient(1000px 600px at 90% -20%, color-mix(in oklab, var(--accent2) 22%, transparent), transparent 55%),
+    var(--bg)}
+  a{color:inherit}
+  header{position:sticky;top:0;z-index:50;background:rgba(15,23,42,.6);backdrop-filter:saturate(1.3) blur(10px);border-bottom:1px solid var(--line)}
+  .brandbar{max-width:1280px;margin:0 auto;padding:18px 20px;display:flex;align-items:center;gap:14px}
+  .logo{width:34px;height:34px;border-radius:10px;background:var(--brand)}
+  .titlewrap{display:flex;flex-direction:column}
+  .bigtitle{font-weight:900;letter-spacing:.3px;font-size:22px}
+  .subtitle{color:var(--muted);font-size:12px}
+  .tabbar{max-width:1280px;margin:0 auto 10px;display:flex;gap:8px;flex-wrap:wrap;padding:0 14px}
+  .tab{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));color:var(--ink);padding:8px 12px;border-radius:999px;cursor:pointer}
+  .tab[aria-selected="true"]{border-color:transparent;background:var(--brand);color:#0b1220;font-weight:700}
+
+  main{max-width:1280px;margin:18px auto;padding:0 14px}
+  section{display:none}
+  section.active{display:block}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border:1px solid var(--line);padding:10px;border-radius:12px;box-shadow:var(--shadow);margin:10px 0}
+  label{display:block;color:var(--muted);font-weight:600;margin:6px 0 4px}
+  .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
+  .span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-6{grid-column:span 6}.span-12{grid-column:1/-1}
+  input,select,textarea{width:100%;background:rgba(255,255,255,.04);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+  textarea{min-height:38px}
+  button{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03));color:var(--ink);cursor:pointer}
+  button.pri{background:var(--brand); color:#0b1220; border-color:transparent; font-weight:800}
+  button.ok{background:linear-gradient(180deg,#34d399,#10b981);border-color:#10b981;color:#052e2b;font-weight:700}
+  button.warn{background:linear-gradient(180deg,#fbbf24,#f59e0b);border-color:#f59e0b;color:#2b1505;font-weight:700}
+  .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+  table{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface)}
+  thead th{position:sticky;top:0;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+  tbody td{padding:10px 12px;border-bottom:1px solid var(--line)}
+  tbody tr:nth-child(odd){background:rgba(255,255,255,.02)}
+  .status{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+  .status.Done{border-color:#86efac;color:#86efac}
+  .status.Scheduled{border-color:#93c5fd;color:#93c5fd}
+  .cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:14px}
+  .meta{color:var(--muted);font-size:12px}
+  dialog{border:none;border-radius:14px;max-width:620px;width:calc(100% - 24px);background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow)}
+  dialog::backdrop{background:rgba(2,6,23,.6)}
+  footer{margin:24px 0;color:var(--muted);text-align:center}
+  .badge{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line)}
+
+  @media print{
+    header,.no-print{display:none!important}
+    main{max-width:none;margin:0;padding:0}
+    .cards-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+    .card{break-inside:avoid}
+    footer{display:block}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brandbar">
+    <div class="logo" id="brandDot"></div>
+    <div class="titlewrap">
+      <div class="bigtitle">Machine Maintenance Record</div>
+      <div class="subtitle">All data stays on your device • Export CSV/JSON/Excel/ICS regularly</div>
+    </div>
+    <span style="flex:1 1 auto"></span>
+    <div class="no-print" style="display:flex;gap:8px;align-items:center">
+      <label style="display:flex;align-items:center;gap:6px;color:var(--muted)">Theme:
+        <select id="theme-mode" style="width:auto">
+          <option value="auto">Auto</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+      <input type="color" id="theme-accent" title="Accent color" value="#60a5fa"/>
+    </div>
+  </div>
+  <nav class="tabbar" role="tablist">
+    <button class="tab" role="tab" data-tab="history" aria-selected="true">🛠️ History Entry</button>
+    <button class="tab" role="tab" data-tab="machines">🏷️ Machines</button>
+    <button class="tab" role="tab" data-tab="parts">🔩 Parts</button>
+    <button class="tab" role="tab" data-tab="cards">🗂️ Cards</button>
+    <button class="tab" role="tab" data-tab="schedule">📅 Schedule</button>
+    <button class="tab" role="tab" data-tab="mail">✉️ Mailing</button>
+    <button class="tab" role="tab" data-tab="consolidated">📋 Consolidated</button>
+    <button class="tab" role="tab" data-tab="calendar">🗓️ Calendar & Ack</button>
+    <button class="tab" role="tab" data-tab="backup">🗃️ Backup</button>
+  </nav>
+</header>
+
+<main>
+  <!-- HISTORY ENTRY TAB (same as v9.4) -->
+  <section id="tab-history" class="active">
+    <div class="toolbar">
+      <strong>Add / Edit Part Replacement</strong>
+      <span class="meta" id="hist-count"></span>
+      <span style="flex:1 1 auto"></span>
+      <button id="btn-export-hist">⬇️ Export History CSV</button>
+      <input type="file" id="file-import-hist" accept="text/csv"/>
+      <button id="btn-import-hist">⬆️ Import History CSV</button>
+    </div>
+    <div class="grid">
+      <div class="span-4"><label>Machine Number<select id="h-machine"></select></label></div>
+      <div class="span-4"><label>Machine Name<input id="h-machineName" readonly></label></div>
+      <div class="span-4"><label>Make<input id="h-make" readonly></label></div>
+      <div class="span-3"><label>Replacement Date<input type="date" id="h-date"></label></div>
+      <div class="span-3"><label>Item / Part Code<select id="h-item"></select></label></div>
+      <div class="span-6"><label>Specification<input id="h-spec"></label></div>
+      <div class="span-3"><label>Cost (₹)<input type="number" step="0.01" id="h-cost"></label></div>
+      <div class="span-3"><label>Life Value<input type="number" id="h-lifeVal"></label></div>
+      <div class="span-3"><label>Life Unit<select id="h-lifeUnit"><option>Months</option><option>Days</option><option>Years</option></select></label></div>
+      <div class="span-3"><label>Next Change<input type="date" id="h-next"></label></div>
+      <div class="span-12"><label>Remarks<textarea id="h-remarks"></textarea></label></div>
+      <div class="span-12" style="display:flex;gap:10px;align-items:center">
+        <button class="ok" id="h-save">💾 Save Entry</button>
+        <button class="warn" id="h-clear">🧹 Clear</button>
+      </div>
+    </div>
+    <div class="toolbar">
+      <input placeholder="Search part/spec/machine..." id="h-search" style="flex:1 1 300px">
+      <label><input type="checkbox" id="h-upcoming-only"> Upcoming only</label>
+    </div>
+    <div class="table-wrap"><table id="h-table"><thead></thead><tbody></tbody></table></div>
+  </section>
+
+  <!-- MACHINES -->
+  <section id="tab-machines">
+    <div class="grid">
+      <div class="span-4"><label>Machine Number<input id="m-no"></label></div>
+      <div class="span-4"><label>Machine Name<input id="m-name"></label></div>
+      <div class="span-4"><label>Make<input id="m-make"></label></div>
+      <div class="span-12" style="display:flex;gap:10px"><button class="ok" id="m-add">➕ Add / Update</button><button class="warn" id="m-clear">🧹 Clear</button></div>
+    </div>
+    <div class="table-wrap" style="margin:10px 0"><table id="m-table"><thead></thead><tbody></tbody></table></div>
+    <!-- controls at bottom per your request -->
+    <div class="toolbar">
+      <button id="btn-export-mach">⬇️ Export Machines CSV</button>
+      <button id="btn-template-mach">📄 Download CSV Template</button>
+      <input type="file" id="file-import-mach" accept="text/csv"/>
+      <button id="btn-import-mach">⬆️ Import Machines CSV</button>
+    </div>
+  </section>
+
+  <!-- PARTS -->
+  <section id="tab-parts">
+    <div class="grid">
+      <div class="span-3"><label>Item Code<input id="p-code"></label></div>
+      <div class="span-6"><label>Specification<input id="p-spec"></label></div>
+      <div class="span-3"><label>Cost (₹)<input type="number" step="0.01" id="p-cost"></label></div>
+      <div class="span-3"><label>Vendor<input id="p-vendor"></label></div>
+      <div class="span-3"><label>Vendor Email<input id="p-email"></label></div>
+      <div class="span-3"><label>Vendor Phone<input id="p-phone"></label></div>
+      <div class="span-12" style="display:flex;gap:10px"><button class="ok" id="p-add">➕ Add / Update</button><button class="warn" id="p-clear">🧹 Clear</button></div>
+    </div>
+    <div class="table-wrap" style="margin:10px 0"><table id="p-table"><thead></thead><tbody></tbody></table></div>
+    <!-- controls at bottom per your request -->
+    <div class="toolbar">
+      <button id="btn-export-parts">⬇️ Export Parts CSV</button>
+      <button id="btn-template-parts">📄 Download CSV Template</button>
+      <button id="btn-sample-parts">📥 Download Sample CSV</button>
+      <input type="file" id="file-import-parts" accept="text/csv"/>
+      <button id="btn-import-parts">⬆️ Import Parts CSV</button>
+    </div>
+  </section>
+
+  <!-- CARDS -->
+  <section id="tab-cards">
+    <div class="toolbar">
+      <label>Machine(s) <select id="cards-select" multiple size="4" style="min-width:260px"></select></label>
+      <button id="btn-cards-all">Select All</button>
+      <button id="btn-cards-none">Clear</button>
+      <span style="flex:1 1 auto"></span>
+      <label><input type="checkbox" id="cards-include-recent" checked> Recent</label>
+      <label><input type="checkbox" id="cards-include-upcoming" checked> Upcoming</label>
+      <label><input type="checkbox" id="cards-show-cost"> Show Cost</label>
+      <button class="pri" id="btn-generate-cards">Generate</button>
+      <button onclick="window.print()">🖨️ Print</button>
+    </div>
+    <div id="cards" class="cards-grid"></div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section id="tab-schedule">
+    <div class="toolbar">
+      <strong>Upcoming Replacement Schedule</strong>
+      <label>Filter by Month <input type="month" id="sch-month"></label>
+      <label>Or Next N Months <input type="number" id="sch-nextN" style="width:100px" value="3"></label>
+      <button id="sch-apply">Apply</button>
+      <button id="sch-clear">Clear</button>
+      <span class="meta">Quick Ranges:</span>
+      <button class="badge" data-q="1">1 mo</button>
+      <button class="badge" data-q="3">3 mo</button>
+      <button class="badge" data-q="6">6 mo</button>
+      <button class="badge" data-q="12">12 mo</button>
+      <span style="flex:1 1 auto"></span>
+      <button id="sch-export">⬇️ Export Schedule CSV</button>
+      <button onclick="window.print()">🖨️ Print</button>
+    </div>
+    <div class="table-wrap"><table id="sch-table"><thead></thead><tbody></tbody></table></div>
+  </section>
+
+  <!-- MAILING (as per screenshot) -->
+  <section id="tab-mail">
+    <div class="grid">
+      <div class="span-7">
+        <div class="toolbar"><strong>Upcoming Replacement Schedule</strong></div>
+        <div class="toolbar">
+          <label>Filter by Month <input type="month" id="ml-month"></label>
+          <label>Or Next N Months <input type="number" id="ml-nextN" style="width:100px" value="3"></label>
+          <button id="ml-apply">Apply</button>
+          <button id="ml-clear">Clear</button>
+          <span class="meta">Quick Ranges:</span>
+          <button class="badge" data-mlq="1">1 mo</button>
+          <button class="badge" data-mlq="3">3 mo</button>
+          <button class="badge" data-mlq="6">6 mo</button>
+          <button class="badge" data-mlq="12">12 mo</button>
+          <span style="flex:1 1 auto"></span>
+          <button id="ml-export">⬇️ Export Schedule CSV</button>
+          <button onclick="window.print()">🖨️ Print</button>
+        </div>
+        <div class="table-wrap"><table id="ml-table"><thead></thead><tbody></tbody></table></div>
+      </div>
+      <div class="span-5">
+        <div class="toolbar"><strong>✉️ Mailing Settings (local)</strong></div>
+        <div class="grid">
+          <div class="span-12"><label>To<input id="mail-to" placeholder="e.g. e.patro@..."/></label></div>
+          <div class="span-12"><label>CC<input id="mail-cc" placeholder="comma separated"/></label></div>
+          <div class="span-12"><label>Subject<input id="mail-subject" value="Replacement schedule"/></label></div>
+          <div class="span-12"><label>Preview Body<textarea id="mail-body" rows="10" readonly></textarea></label></div>
+          <div class="span-12" style="display:flex;gap:10px">
+            <button id="btn-prepare-email">✉️ Prepare Email</button>
+            <button id="btn-copy-body">📋 Copy Email Body</button>
+            <button id="btn-download-ics">📅 Download ICS</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONSOLIDATED -->
+  <section id="tab-consolidated">
+    <div class="toolbar">
+      <label><input type="checkbox" id="consol-upcoming-only" checked> Upcoming only</label>
+      <label>Sort <select id="consol-sort"><option value="next">Next Change (asc)</option><option value="date">Replacement Date (asc)</option></select></label>
+      <label><input type="checkbox" id="consol-show-cost"> Show Cost</label>
+      <label><input type="checkbox" id="consol-show-remarks"> Show Remarks</label>
+      <button class="pri" id="btn-build-consol">Build</button>
+      <button id="btn-export-consol">Export CSV</button>
+      <button onclick="window.print()">🖨️ Print</button>
+    </div>
+    <div class="table-wrap"><table id="consol-table"><thead></thead><tbody></tbody></table></div>
+  </section>
+
+  <!-- CALENDAR -->
+  <section id="tab-calendar">
+    <div class="toolbar">
+      <label>Year <input type="number" id="cal-year" style="width:120px"></label>
+      <button id="btn-prev-year">◀</button>
+      <button id="btn-next-year">▶</button>
+      <span class="meta">Click an event → Acknowledge & schedule next</span>
+      <span style="flex:1 1 auto"></span>
+      <button onclick="window.print()">🖨️ Print</button>
+    </div>
+    <div class="calendar" id="calendar" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px"></div>
+  </section>
+
+  <!-- BACKUP -->
+  <section id="tab-backup">
+    <div class="toolbar">
+      <button id="btn-download-json">⬇️ Download — JSON</button>
+      <input type="file" id="file-restore" accept="application/json"/>
+      <button id="btn-restore">🔁 Restore All (schema aware)</button>
+      <button id="btn-add-sample">➕ Load Sample</button>
+      <button class="warn" id="btn-clear-all">Clear All</button>
+    </div>
+    <pre id="debug" class="meta" style="white-space:pre-wrap;max-height:220px;overflow:auto;background:rgba(255,255,255,.03);padding:8px;border-radius:10px;border:1px dashed var(--line)"></pre>
+  </section>
+</main>
+
+<footer>
+  Designed and developed by <strong>E N Patro</strong>
+</footer>
+
+<!-- ACK DIALOG -->
+<dialog id="ack-dialog">
+  <form method="dialog" id="ack-form">
+    <h3 style="margin:0 0 8px">Acknowledge Replacement</h3>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px">
+      <div><label>Machine No<input id="ack-machineNo" readonly></label></div>
+      <div><label>Machine Name<input id="ack-machineName" readonly></label></div>
+      <div><label>Item Code<input id="ack-itemCode" readonly></label></div>
+      <div><label>Specification<input id="ack-spec" readonly></label></div>
+      <div><label>Done Date<input type="date" id="ack-doneDate" required></label></div>
+      <div><label>Cost (₹)<input type="number" step="0.01" id="ack-cost"></label></div>
+      <div><label>Life Value<input type="number" id="ack-lifeValue"></label></div>
+      <div><label>Life Unit<select id="ack-lifeUnit"><option>Days</option><option>Months</option><option>Years</option></select></label></div>
+      <div style="grid-column:1/-1">
+        <label><input type="radio" name="nextMode" value="life" checked> Next as per Life from Done Date</label>
+        <label style="margin-left:10px"><input type="radio" name="nextMode" value="custom"> Or choose a custom next date</label>
+      </div>
+      <div style="grid-column:1/-1"><label>Custom Next Change<input type="date" id="ack-nextCustom"></label></div>
+      <div style="grid-column:1/-1"><label>Remarks<textarea id="ack-remarks" rows="2"></textarea></label></div>
+    </div>
+    <div class="toolbar" style="justify-content:flex-end;margin-top:10px">
+      <button value="cancel">Cancel</button>
+      <button class="ok" id="ack-submit" value="default">✓ Acknowledge & Schedule Next</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+const STORAGE_KEY='mmrData_v9_5';
+const THEME_KEY='mmrTheme_v9_5';
+const MAIL_KEY='mmrMail_v9_5';
+
+/* --------- Theme Controls --------- */
+const root=document.documentElement; const themeMode=document.getElementById('theme-mode'); const themeAccent=document.getElementById('theme-accent');
+function applyTheme(t){ if(!t) return; if(t.mode){ root.setAttribute('data-theme', t.mode==='auto'? '' : t.mode); themeMode.value=t.mode; } if(t.accent){ root.style.setProperty('--accent', t.accent); themeAccent.value=t.accent; document.getElementById('brandDot').style.background=`linear-gradient(90deg, ${t.accent}, var(--accent2), var(--accent3))`; } }
+function loadTheme(){ try{ const t=JSON.parse(localStorage.getItem(THEME_KEY))||{mode:'auto',accent:'#60a5fa'}; applyTheme(t);}catch{} }
+function saveTheme(){ const t={mode: themeMode.value, accent: themeAccent.value}; localStorage.setItem(THEME_KEY, JSON.stringify(t)); applyTheme(t); }
+[themeMode, themeAccent].forEach(el=> el.addEventListener('input', saveTheme));
+loadTheme();
+
+/* --------- Data load/save + migration --------- */
+function loadData(){ try{ const obj = JSON.parse(localStorage.getItem(STORAGE_KEY))||{machines:[],parts:[],history:[]}; return migrate(obj); }catch{return {machines:[],parts:[],history:[]}} }
+function saveData(d){ localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); }
+function migrate(obj){ if(!obj||typeof obj!=='object') return {machines:[],parts:[],history:[]}; obj.machines=Array.isArray(obj.machines)?obj.machines:[]; obj.parts=Array.isArray(obj.parts)?obj.parts:[]; obj.history=Array.isArray(obj.history)?obj.history:[]; obj.history=obj.history.map(h=>{ const out={...h}; if(!out.id){ try{ out.id=crypto.randomUUID(); }catch{ out.id='id-'+Math.random().toString(36).slice(2); } } if(out.lifeValue==null && out.lifeVal!=null) out.lifeValue=Number(out.lifeVal)||''; if(out.nextChange==null && out.nextDate!=null) out.nextChange=out.nextDate; if(out.lifeUnit){ const u=String(out.lifeUnit).toLowerCase(); if(u.startsWith('day')) out.lifeUnit='Days'; else if(u.startsWith('month')) out.lifeUnit='Months'; else if(u.startsWith('year')) out.lifeUnit='Years'; } if(out.cost!=null && out.cost!==''){ const n=Number(out.cost); if(!isNaN(n)) out.cost=n; } function iso(d){ if(!d) return ''; const x=new Date(d); return isNaN(x)? d : x.toISOString().slice(0,10); } out.date=iso(out.date); out.nextChange=iso(out.nextChange); if(!out.status){ out.status = out.date? 'Done' : (out.nextChange? 'Scheduled':'' ); } return out; }); return obj; }
+let data=loadData();
+
+/* --------- utils --------- */
+function byMachineNo(no){ return data.machines.find(m=>m.machineNo===no)||{} }
+function byPart(code){ return data.parts.find(p=>p.itemCode===code)||{} }
+function fmtDate(d){ if(!d) return ''; const x=new Date(d); if(isNaN(x)) return d; return x.toISOString().slice(0,10) }
+function addMonths(date, months){ const d=new Date(date); d.setMonth(d.getMonth()+months); return d }
+function addDays(date, days){ const d=new Date(date); d.setDate(d.getDate()+days); return d }
+function addYears(date, years){ const d=new Date(date); d.setFullYear(d.getFullYear()+years); return d }
+function computeNext(doneDate, lifeValue, lifeUnit){ if(!doneDate||!lifeValue||!lifeUnit) return ''; const v=Number(lifeValue)||0; if(v<=0) return ''; if(lifeUnit==='Months') return fmtDate(addMonths(doneDate, v)); if(lifeUnit==='Years') return fmtDate(addYears(doneDate, v)); return fmtDate(addDays(doneDate, v)); }
+function toCSV(rows){ return rows.map(r=>r.map(v=> '"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n') }
+function download(filename, content, mime='text/plain'){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([content],{type:mime})); a.download=filename; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 1000) }
+
+/* --------- tabs --------- */
+const tabBtns=document.querySelectorAll('.tab[role="tab"]');
+const sections={history:document.getElementById('tab-history'),machines:document.getElementById('tab-machines'),parts:document.getElementById('tab-parts'),cards:document.getElementById('tab-cards'),schedule:document.getElementById('tab-schedule'),mail:document.getElementById('tab-mail'),consolidated:document.getElementById('tab-consolidated'),calendar:document.getElementById('tab-calendar'),backup:document.getElementById('tab-backup')};
+for(const b of tabBtns){ b.addEventListener('click',()=>{ for(const x of tabBtns) x.setAttribute('aria-selected','false'); b.setAttribute('aria-selected','true'); for(const k in sections) sections[k].classList.remove('active'); sections[b.dataset.tab].classList.add('active'); if(b.dataset.tab==='calendar') buildCalendar(); if(b.dataset.tab==='schedule') buildSchedule(); if(b.dataset.tab==='mail') buildMailSchedule(); }); }
+
+/* --------- History --------- */
+const fM=document.getElementById('h-machine');
+const fMN=document.getElementById('h-machineName');
+const fMake=document.getElementById('h-make');
+const fDate=document.getElementById('h-date');
+const fItem=document.getElementById('h-item');
+const fSpec=document.getElementById('h-spec');
+const fCost=document.getElementById('h-cost');
+const fLifeVal=document.getElementById('h-lifeVal');
+const fLifeUnit=document.getElementById('h-lifeUnit');
+const fNext=document.getElementById('h-next');
+const fRemarks=document.getElementById('h-remarks');
+const btnSave=document.getElementById('h-save');
+const btnClear=document.getElementById('h-clear');
+const tblH=document.getElementById('h-table');
+const hCount=document.getElementById('hist-count');
+const hSearch=document.getElementById('h-search');
+const hUpcoming=document.getElementById('h-upcoming-only');
+let editId=null;
+
+function refreshMasters(){ fM.innerHTML='<option value="">— Select Machine —</option>'+data.machines.map(m=>`<option value="${m.machineNo}">${m.machineNo} — ${m.machineName||''}</option>`).join(''); fItem.innerHTML='<option value="">— Select Part —</option>'+data.parts.map(p=>`<option value="${p.itemCode}">${p.itemCode}</option>`).join(''); fM.onchange=()=>{ const m=byMachineNo(fM.value); fMN.value=m.machineName||''; fMake.value=m.make||''; }; fItem.onchange=()=>{ const p=byPart(fItem.value); if(p){ if(!fSpec.value) fSpec.value=p.spec||''; if(!fCost.value) fCost.value=p.cost||''; } } }
+function autoNext(){ if(fDate.value && fLifeVal.value){ fNext.value = computeNext(fDate.value, Number(fLifeVal.value), fLifeUnit.value); } }
+[fDate,fLifeVal,fLifeUnit].forEach(el=> el.addEventListener('input', autoNext));
+btnSave.onclick=()=>{ if(!fM.value||!fItem.value){ alert('Select Machine and Item Code'); return; } const rec={ id: editId || crypto.randomUUID(), date: fmtDate(fDate.value), machineNo: fM.value, itemCode: fItem.value, spec: fSpec.value, cost: Number(fCost.value||0)||'', lifeValue: Number(fLifeVal.value||0)||'', lifeUnit: fLifeUnit.value||'', nextChange: fmtDate(fNext.value), status: fDate.value? 'Done' : (fNext.value? 'Scheduled':''), remarks: fRemarks.value }; if(editId){ const ix=data.history.findIndex(x=>x.id===editId); if(ix>-1) data.history[ix]=rec; } else { data.history.push(rec); } saveData(data); editId=null; clearForm(); buildHistoryTable(); buildSchedule(); buildMailSchedule(); alert('Saved'); }
+function clearForm(){ [fM,fItem].forEach(s=>s.selectedIndex=0); [fMN,fMake,fDate,fSpec,fCost,fLifeVal,fNext,fRemarks].forEach(i=>i.value=''); fLifeUnit.value='Months'; }
+btnClear.onclick=clearForm;
+function buildHistoryTable(){ const q=(hSearch.value||'').toLowerCase(); const upOnly=hUpcoming.checked; let rows=data.history.slice(); if(q){ rows=rows.filter(h=> [h.machineNo,(byMachineNo(h.machineNo).machineName||''),h.itemCode,h.spec,h.remarks].some(v=> String(v||'').toLowerCase().includes(q))); } if(upOnly){ rows=rows.filter(h=> h.nextChange); } rows.sort((a,b)=> (a.date||'').localeCompare(b.date||'')); const header=['Date','Machine No','Name','Make','Item Code','Spec','Cost','Life','Next','Status','Remarks','Actions']; tblH.tHead.innerHTML='<tr>'+header.map(h=>`<th>${h}</th>`).join('')+'</tr>'; tblH.tBodies[0].innerHTML=rows.map(h=>{ const m=byMachineNo(h.machineNo); const life=(h.lifeValue? h.lifeValue+' ':'')+(h.lifeUnit||''); return `<tr><td>${fmtDate(h.date)}</td><td>${h.machineNo}</td><td>${m.machineName||''}</td><td>${m.make||''}</td><td>${h.itemCode}</td><td>${h.spec||''}</td><td>${h.cost||''}</td><td>${life.trim()}</td><td>${fmtDate(h.nextChange)||''}</td><td><span class='status ${h.status||''}'>${h.status||''}</span></td><td>${h.remarks||''}</td><td><button data-act='edit' data-id='${h.id}'>Edit</button> <button data-act='del' data-id='${h.id}' class='warn'>Delete</button></td></tr>`; }).join(''); hCount.textContent=`${data.history.length} record(s)`; tblH.querySelectorAll('button[data-act]').forEach(btn=>{ btn.onclick=()=>{ const id=btn.getAttribute('data-id'); const act=btn.getAttribute('data-act'); const h=data.history.find(x=>x.id===id); if(act==='del'){ if(confirm('Delete this record?')){ data.history=data.history.filter(x=>x.id!==id); saveData(data); buildHistoryTable(); buildSchedule(); buildMailSchedule(); } } else if(h){ editId=id; fM.value=h.machineNo; fM.dispatchEvent(new Event('change')); fItem.value=h.itemCode; fItem.dispatchEvent(new Event('change')); fDate.value=fmtDate(h.date); fSpec.value=h.spec||''; fCost.value=h.cost||''; fLifeVal.value=h.lifeValue||''; fLifeUnit.value=h.lifeUnit||'Months'; fNext.value=fmtDate(h.nextChange)||''; fRemarks.value=h.remarks||''; window.scrollTo({top:0,behavior:'smooth'});} }; }); }
+[hSearch,hUpcoming].forEach(el=> el.addEventListener('input', buildHistoryTable));
+
+// History CSV
+const btnExpHist=document.getElementById('btn-export-hist'); const fileImpHist=document.getElementById('file-import-hist'); const btnImpHist=document.getElementById('btn-import-hist');
+btnExpHist.onclick=()=>{ const cols=['date','machineNo','itemCode','spec','cost','lifeValue','lifeUnit','nextChange','status','remarks']; const rows=[cols].concat(data.history.map(h=> cols.map(k=> h[k]??''))); download('history.csv', toCSV(rows), 'text/csv'); }
+btnImpHist.onclick=()=>{ const f=fileImpHist.files && fileImpHist.files[0]; if(!f){ alert('Choose a CSV file first.'); return; } const reader=new FileReader(); reader.onload=()=>{ const lines=String(reader.result).split(/\r?\n/).filter(Boolean); const headers=lines[0].split(',').map(s=> s.replace(/^"|"$/g,'').trim()); for(let i=1;i<lines.length;i++){ const vals=lines[i].match(/((?<!\\)\"([^\"]|\\\")*\"|[^,]+)/g) || []; const row={}; headers.forEach((h,ix)=>{ let v=(vals[ix]||'').replace(/^"|"$/g,'').replace(/\"/g,'"'); row[h]=v; }); if(row.machineNo && row.itemCode){ row.id=crypto.randomUUID(); data.history.push(migrate({history:[row],machines:[],parts:[]}).history[0]); } } saveData(data); buildHistoryTable(); buildSchedule(); buildMailSchedule(); alert('Import complete'); }; reader.readAsText(f); }
+
+/* --------- Machines --------- */
+const mNo=document.getElementById('m-no'), mName=document.getElementById('m-name'), mMake=document.getElementById('m-make'), mAdd=document.getElementById('m-add'), mClear=document.getElementById('m-clear'), mTable=document.getElementById('m-table');
+const btnExpMach=document.getElementById('btn-export-mach'), btnTplMach=document.getElementById('btn-template-mach'), fileImpMach=document.getElementById('file-import-mach'), btnImpMach=document.getElementById('btn-import-mach');
+function buildMachinesTable(){ mTable.tHead.innerHTML='<tr><th>Machine No</th><th>Name</th><th>Make</th><th>Actions</th></tr>'; mTable.tBodies[0].innerHTML=data.machines.map(m=>`<tr><td>${m.machineNo}</td><td>${m.machineName||''}</td><td>${m.make||''}</td><td><button data-act='edit' data-id='${m.machineNo}'>Edit</button> <button class='warn' data-act='del' data-id='${m.machineNo}'>Delete</button></td></tr>`).join(''); mTable.querySelectorAll('button[data-act]').forEach(btn=>{ btn.onclick=()=>{ const id=btn.getAttribute('data-id'); const act=btn.getAttribute('data-act'); const m=data.machines.find(x=>x.machineNo===id); if(act==='del'){ if(confirm('Delete this machine?')){ data.machines=data.machines.filter(x=>x.machineNo!==id); saveData(data); refreshMasters(); buildMachinesTable(); buildSchedule(); buildMailSchedule(); } } else if(m){ mNo.value=m.machineNo; mName.value=m.machineName||''; mMake.value=m.make||''; } }; }); }
+mAdd.onclick=()=>{ if(!mNo.value){ alert('Enter Machine Number'); return; } const idx=data.machines.findIndex(x=>x.machineNo===mNo.value); const rec={machineNo:mNo.value, machineName:mName.value, make:mMake.value}; if(idx>-1) data.machines[idx]=rec; else data.machines.push(rec); saveData(data); refreshMasters(); buildMachinesTable(); buildSchedule(); buildMailSchedule(); alert('Saved'); };
+mClear.onclick=()=>{ mNo.value=''; mName.value=''; mMake.value=''; };
+btnExpMach.onclick=()=>{ const cols=['machineNo','machineName','make']; const rows=[cols].concat(data.machines.map(m=>[m.machineNo,m.machineName||'',m.make||'' ])); download('machines.csv', toCSV(rows), 'text/csv'); };
+btnTplMach.onclick=()=>{ const cols=['machineNo','machineName','make']; const rows=[cols,['M-100','Lathe 1','HMT']]; download('machines_template.csv', toCSV(rows), 'text/csv'); };
+btnImpMach.onclick=()=>{ const f=fileImpMach.files && fileImpMach.files[0]; if(!f){ alert('Choose a CSV file first.'); return; } const reader=new FileReader(); reader.onload=()=>{ const lines=String(reader.result).split(/\r?\n/).filter(Boolean); const headers=lines[0].split(',').map(s=> s.replace(/^"|"$/g,'').trim()); for(let i=1;i<lines.length;i++){ const vals=lines[i].match(/((?<!\\)\"([^\"]|\\\")*\"|[^,]+)/g)||[]; const row={}; headers.forEach((h,ix)=>{ let v=(vals[ix]||'').replace(/^"|"$/g,'').replace(/\"/g,'"'); row[h]=v; }); if(row.machineNo){ const idx=data.machines.findIndex(x=>x.machineNo===row.machineNo); const rec={machineNo:row.machineNo, machineName:row.machineName||'', make:row.make||''}; if(idx>-1) data.machines[idx]=rec; else data.machines.push(rec); } } saveData(data); refreshMasters(); buildMachinesTable(); buildSchedule(); buildMailSchedule(); alert('Import complete'); }; reader.readAsText(f); };
+
+/* --------- Parts --------- */
+const pCode=document.getElementById('p-code'), pSpec=document.getElementById('p-spec'), pCost=document.getElementById('p-cost'), pVendor=document.getElementById('p-vendor'), pEmail=document.getElementById('p-email'), pPhone=document.getElementById('p-phone'), pAdd=document.getElementById('p-add'), pClear=document.getElementById('p-clear'), pTable=document.getElementById('p-table');
+const btnExpParts=document.getElementById('btn-export-parts'), btnTplParts=document.getElementById('btn-template-parts'), btnSmpParts=document.getElementById('btn-sample-parts'), fileImpParts=document.getElementById('file-import-parts'), btnImpParts=document.getElementById('btn-import-parts');
+function buildPartsTable(){ pTable.tHead.innerHTML='<tr><th>Item Code</th><th>Specification</th><th>Cost</th><th>Vendor</th><th>Email</th><th>Phone</th><th>Actions</th></tr>'; pTable.tBodies[0].innerHTML=data.parts.map(p=>`<tr><td>${p.itemCode}</td><td>${p.spec||''}</td><td>${p.cost||''}</td><td>${p.vendor||''}</td><td>${p.vendorEmail||''}</td><td>${p.vendorPhone||''}</td><td><button data-act='edit' data-id='${p.itemCode}'>Edit</button> <button class='warn' data-act='del' data-id='${p.itemCode}'>Delete</button></td></tr>`).join(''); pTable.querySelectorAll('button[data-act]').forEach(btn=>{ btn.onclick=()=>{ const id=btn.getAttribute('data-id'); const act=btn.getAttribute('data-act'); const p=data.parts.find(x=>x.itemCode===id); if(act==='del'){ if(confirm('Delete this part?')){ data.parts=data.parts.filter(x=>x.itemCode!==id); saveData(data); refreshMasters(); buildPartsTable(); buildSchedule(); buildMailSchedule(); } } else if(p){ pCode.value=p.itemCode; pSpec.value=p.spec||''; pCost.value=p.cost||''; pVendor.value=p.vendor||''; pEmail.value=p.vendorEmail||''; pPhone.value=p.vendorPhone||''; } }; }); }
+pAdd.onclick=()=>{ if(!pCode.value){ alert('Enter Item Code'); return; } const idx=data.parts.findIndex(x=>x.itemCode===pCode.value); const rec={itemCode:pCode.value, spec:pSpec.value, cost:Number(pCost.value||0)||'', vendor:pVendor.value, vendorEmail:pEmail.value, vendorPhone:pPhone.value}; if(idx>-1) data.parts[idx]=rec; else data.parts.push(rec); saveData(data); refreshMasters(); buildPartsTable(); buildSchedule(); buildMailSchedule(); alert('Saved'); };
+pClear.onclick=()=>{ [pCode,pSpec,pCost,pVendor,pEmail,pPhone].forEach(i=>i.value=''); };
+btnExpParts.onclick=()=>{ const cols=['itemCode','spec','cost','vendor','vendorEmail','vendorPhone']; const rows=[cols].concat(data.parts.map(p=>[p.itemCode,p.spec||'',p.cost||'',p.vendor||'',p.vendorEmail||'',p.vendorPhone||'' ])); download('parts.csv', toCSV(rows), 'text/csv'); };
+btnTplParts.onclick=()=>{ const cols=['itemCode','spec','cost','vendor','vendorEmail','vendorPhone']; const rows=[cols,['1400226191','APC Cam lever','45000','Vendor A','a@vendor.com','0123-456789']]; download('parts_template.csv', toCSV(rows), 'text/csv'); };
+btnSmpParts.onclick=()=>{ const cols=['itemCode','spec','cost','vendor','vendorEmail','vendorPhone']; const rows=[cols,['1400226191','APC Cam lever','45000','Vendor A','a@vendor.com','0123-456789'],['1400220870','HOWA X axis LM guide','680000','Vendor B','b@vendor.com','0123-456780']]; download('parts_sample.csv', toCSV(rows), 'text/csv'); };
+btnImpParts.onclick=()=>{ const f=fileImpParts.files && fileImpParts.files[0]; if(!f){ alert('Choose a CSV file first.'); return; } const reader=new FileReader(); reader.onload=()=>{ const lines=String(reader.result).split(/\r?\n/).filter(Boolean); const headers=lines[0].split(',').map(s=> s.replace(/^"|"$/g,'').trim()); for(let i=1;i<lines.length;i++){ const vals=lines[i].match(/((?<!\\)\"([^\"]|\\\")*\"|[^,]+)/g)||[]; const row={}; headers.forEach((h,ix)=>{ let v=(vals[ix]||'').replace(/^"|"$/g,'').replace(/\"/g,'"'); row[h]=v; }); if(row.itemCode){ const idx=data.parts.findIndex(x=>x.itemCode===row.itemCode); const rec={itemCode:row.itemCode, spec:row.spec||'', cost:Number(row.cost||0)||'', vendor:row.vendor||'', vendorEmail:row.vendorEmail||'', vendorPhone:row.vendorPhone||''}; if(idx>-1) data.parts[idx]=rec; else data.parts.push(rec); } } saveData(data); refreshMasters(); buildPartsTable(); buildSchedule(); buildMailSchedule(); alert('Import complete'); }; reader.readAsText(f); };
+
+/* --------- Cards --------- */
+const slMachines=document.getElementById('cards-select'); const btnCardsAll=document.getElementById('btn-cards-all'); const btnCardsNone=document.getElementById('btn-cards-none'); const btnGenCards=document.getElementById('btn-generate-cards'); const cardsWrap=document.getElementById('cards');
+function refreshMachineSelect(){ slMachines.innerHTML=''; data.machines.forEach(m=>{ const o=document.createElement('option'); o.value=m.machineNo; o.textContent=`${m.machineNo} — ${m.machineName||''}`; slMachines.appendChild(o); }); }
+function getSelectedMachines(){ return Array.from(slMachines.selectedOptions).map(o=>o.value) }
+btnCardsAll.onclick=()=>{ Array.from(slMachines.options).forEach(o=>o.selected=true) };
+btnCardsNone.onclick=()=>{ Array.from(slMachines.options).forEach(o=>o.selected=false) };
+function buildCards(){ const recent=document.getElementById('cards-include-recent').checked; const upcoming=document.getElementById('cards-include-upcoming').checked; const showCost=document.getElementById('cards-show-cost').checked; const sel=getSelectedMachines(); const histByM={}; for(const h of data.history){ if(!histByM[h.machineNo]) histByM[h.machineNo]=[]; histByM[h.machineNo].push(h); } cardsWrap.innerHTML=''; (sel.length? data.machines.filter(m=>sel.includes(m.machineNo)) : data.machines).forEach(m=>{ const h=(histByM[m.machineNo]||[]).slice().sort((a,b)=> (a.date||'').localeCompare(b.date||'')); const upcomingList=h.filter(x=>x.nextChange).sort((a,b)=> (a.nextChange||'').localeCompare(b.nextChange||'')); const recentList=h.filter(x=>x.date).slice(-6); const card=document.createElement('div'); card.className='card'; const head=`<div style='display:flex;justify-content:space-between;align-items:center'><div><div style='font-weight:800'>${m.machineNo} — ${m.machineName||''}</div><div class='meta'>Make: ${m.make||'-'}</div></div><span class='status Scheduled'>Machine</span></div>`; const listR = recent? `<h4 style='margin:12px 0 6px'>Recent</h4><ul style='list-style:none;margin:0;padding:0'>${recentList.slice(-6).reverse().map(x=>{ const p=byPart(x.itemCode); const spec=x.spec||p.spec||''; return `<li style='display:grid;grid-template-columns:auto 1fr auto;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)'><span class='meta'>${fmtDate(x.date)}</span><div><strong>${x.itemCode||''}</strong> — ${spec}<div class='meta'>Life: ${x.lifeValue||''} ${x.lifeUnit||''} • Next: ${fmtDate(x.nextChange)||'-'}</div></div>${showCost?`<span class='meta'>₹ ${x.cost||p.cost||''}</span>`:''}</li>`; }).join('')}</ul>` : ''; const listU = upcoming? `<h4 style='margin:12px 0 6px'>Upcoming</h4><div>${upcomingList.slice(0,6).map(x=>{ const d=new Date(x.nextChange); const late = d < new Date(); const style = late? 'border-color:#fecaca;color:#fecaca;background:rgba(239,68,68,.15)':'border-color:#fde68a;color:#fde68a;background:rgba(245,158,11,.12)'; return `<span class='status' style='${style};margin-right:6px'>${fmtDate(x.nextChange)} • ${x.itemCode}</span>`; }).join(' ')||'<span class="meta">No upcoming</span>'}</div>` : ''; card.innerHTML=head+listR+listU; cardsWrap.appendChild(card); }); }
+btnGenCards.onclick=buildCards;
+
+/* --------- Schedule --------- */
+const schMonth=document.getElementById('sch-month'), schNextN=document.getElementById('sch-nextN'), schApply=document.getElementById('sch-apply'), schClear=document.getElementById('sch-clear'), schTable=document.getElementById('sch-table'), schExport=document.getElementById('sch-export');
+function listUpcoming(monthVal, nextN){ let rows = data.history.filter(h=>h.nextChange); rows = rows.map(h=>({h, date: new Date(h.nextChange)})).filter(x=> !isNaN(x.date)); const today = new Date(); if(monthVal){ const [y,m] = monthVal.split('-').map(Number); rows = rows.filter(x=> x.date.getFullYear()===y && (x.date.getMonth()+1)===m); } else if(nextN>0){ const till = new Date(today); till.setMonth(till.getMonth()+nextN); rows = rows.filter(x=> x.date>=today && x.date<=till); } rows.sort((a,b)=> a.date - b.date); return rows; }
+function buildSchedule(){ const monthVal=schMonth.value; const nextN=Number(schNextN.value||0); const rows=listUpcoming(monthVal,nextN); schTable.tHead.innerHTML='<tr><th>Date</th><th>Machine → Part</th><th>Life</th><th>Status</th><th>Ack</th></tr>'; schTable.tBodies[0].innerHTML=rows.map(({h})=>{ const m=byMachineNo(h.machineNo); const p=byPart(h.itemCode); const partName=(h.spec||p.spec||''); const label=`${h.machineNo} — ${partName} (${h.itemCode||''})`; const life=`${h.lifeValue||''} ${h.lifeUnit||''}`.trim(); return `<tr><td>${fmtDate(h.nextChange)}</td><td>${label}</td><td>${life}</td><td><span class='status ${h.status||''}'>${h.status||''}</span></td><td><button data-ack='${h.id}'>Acknowledge</button></td></tr>`; }).join(''); schTable.querySelectorAll('button[data-ack]').forEach(btn=> btn.onclick=()=> openAck(btn.getAttribute('data-ack')) ); const csvRows=[['Date','Machine No','Machine Name','Item Code','Specification','Life','Status']].concat(rows.map(({h})=>{ const m=byMachineNo(h.machineNo); const p=byPart(h.itemCode); const life=`${h.lifeValue||''} ${h.lifeUnit||''}`.trim(); return [fmtDate(h.nextChange), h.machineNo, m.machineName||'', h.itemCode, (h.spec||p.spec||''), life, h.status||'']; })); schTable.dataset.csv=JSON.stringify(csvRows); }
+schApply.onclick=buildSchedule; schClear.onclick=()=>{ schMonth.value=''; schNextN.value='3'; buildSchedule(); }; document.querySelectorAll('[data-q]').forEach(b=> b.addEventListener('click',()=>{ schMonth.value=''; schNextN.value=b.getAttribute('data-q'); buildSchedule(); })); schExport.onclick=()=>{ const rows=JSON.parse(schTable.dataset.csv||'[]'); if(rows.length) download('schedule.csv', toCSV(rows), 'text/csv'); else alert('Build schedule first'); };
+
+/* --------- Mailing --------- */
+const mlMonth=document.getElementById('ml-month'), mlNextN=document.getElementById('ml-nextN'); const mlApply=document.getElementById('ml-apply'), mlClear=document.getElementById('ml-clear'); const mlTable=document.getElementById('ml-table'), mlExport=document.getElementById('ml-export');
+const mailTo=document.getElementById('mail-to'), mailCc=document.getElementById('mail-cc'), mailSubject=document.getElementById('mail-subject'), mailBody=document.getElementById('mail-body'); const btnPrepareEmail=document.getElementById('btn-prepare-email'), btnCopyBody=document.getElementById('btn-copy-body'), btnICS=document.getElementById('btn-download-ics');
+function loadMail(){ try{ const m=JSON.parse(localStorage.getItem(MAIL_KEY))||{}; mailTo.value=m.to||''; mailCc.value=m.cc||''; mailSubject.value=m.subject||'Replacement schedule'; }catch{} }
+function saveMail(){ const m={to:mailTo.value, cc:mailCc.value, subject:mailSubject.value}; localStorage.setItem(MAIL_KEY, JSON.stringify(m)); }
+[mailTo,mailCc,mailSubject].forEach(el=> el.addEventListener('input', saveMail)); loadMail();
+function buildMailSchedule(){ const monthVal=mlMonth.value; const nextN=Number(mlNextN.value||0); const rows=listUpcoming(monthVal,nextN); mlTable.tHead.innerHTML='<tr><th>Date</th><th>Machine → Part</th><th>Life</th><th>Status</th></tr>'; mlTable.tBodies[0].innerHTML=rows.map(({h})=>{ const m=byMachineNo(h.machineNo); const p=byPart(h.itemCode); const partName=(h.spec||p.spec||''); const label=`${h.machineNo} — ${partName} (${h.itemCode||''})`; const life=`${h.lifeValue||''} ${h.lifeUnit||''}`.trim(); return `<tr><td>${fmtDate(h.nextChange)}</td><td>${label}</td><td>${life}</td><td><span class='status ${h.status||''}'>${h.status||''}</span></td></tr>`; }).join(''); // build email body
+  const lines=[`Upcoming replacement schedule`,``,'Date, Machine, Part (Item Code), Life']; for(const r of rows){ const h=r.h; const m=byMachineNo(h.machineNo); const p=byPart(h.itemCode); const life=`${h.lifeValue||''} ${h.lifeUnit||''}`.trim(); lines.push(`${fmtDate(h.nextChange)}, ${h.machineNo} — ${m.machineName||''}, ${(h.spec||p.spec||'')} (${h.itemCode||''}), ${life}`); } lines.push('', '— Generated from Machine Maintenance Record'); mailBody.value=lines.join('\n'); // store CSV for export
+  const csvRows=[['Date','Machine No','Machine Name','Item Code','Specification','Life','Status']].concat(rows.map(({h})=>{ const m=byMachineNo(h.machineNo); const p=byPart(h.itemCode); const life=`${h.lifeValue||''} ${h.lifeUnit||''}`.trim(); return [fmtDate(h.nextChange), h.machineNo, m.machineName||'', h.itemCode, (h.spec||p.spec||''), life, h.status||'']; })); mlTable.dataset.csv=JSON.stringify(csvRows);
+}
+mlApply.onclick=buildMailSchedule; mlClear.onclick=()=>{ mlMonth.value=''; mlNextN.value='3'; buildMailSchedule(); }; document.querySelectorAll('[data-mlq]').forEach(b=> b.addEventListener('click',()=>{ mlMonth.value=''; mlNextN.value=b.getAttribute('data-mlq'); buildMailSchedule(); })); mlExport.onclick=()=>{ const rows=JSON.parse(mlTable.dataset.csv||'[]'); if(rows.length) download('mail_schedule.csv', toCSV(rows), 'text/csv'); else alert('Build schedule first'); };
+btnCopyBody.onclick=()=>{ mailBody.select(); document.execCommand('copy'); };
+btnPrepareEmail.onclick=()=>{ const body=encodeURIComponent(mailBody.value); const to=encodeURIComponent(mailTo.value); const cc=encodeURIComponent(mailCc.value); const sub=encodeURIComponent(mailSubject.value||'Replacement schedule'); location.href=`mailto:${to}?cc=${cc}&subject=${sub}&body=${body}`; };
+btnICS.onclick=()=>{ const rows=JSON.parse(mlTable.dataset.csv||'[]'); if(rows.length<=1){ alert('Build schedule first'); return; } const events = rows.slice(1).map(r=>({date:r[0], title:`${r[1]} ${r[2]?('— '+r[2]):''} • ${r[3]}`, desc:`${r[4]} | Life: ${r[5]}`})); const ics = buildICS(events); download('replacement_schedule.ics', ics, 'text/calendar'); };
+function buildICS(items){ const dtstamp=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z'; const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MMR v9.5//EN']; for(const it of items){ const dt = new Date(it.date); const y=dt.getFullYear(), m=('0'+(dt.getMonth()+1)).slice(-2), d=('0'+dt.getDate()).slice(-2); const dtstart=`${y}${m}${d}`; const uid=Math.random().toString(36).slice(2)+'@mmr'; lines.push('BEGIN:VEVENT',`UID:${uid}`,`DTSTAMP:${dtstamp}`,`DTSTART;VALUE=DATE:${dtstart}`,`SUMMARY:${it.title}`,`DESCRIPTION:${it.desc}`, 'END:VEVENT'); } lines.push('END:VCALENDAR'); return lines.join('\r\n'); }
+
+/* --------- Consolidated --------- */
+const tblC=document.getElementById('consol-table'); const btnBuildConsol=document.getElementById('btn-build-consol'); const btnExportConsol=document.getElementById('btn-export-consol');
+function buildConsolidated(){ const upOnly=document.getElementById('consol-upcoming-only').checked; const sortK=document.getElementById('consol-sort').value; const showCost=document.getElementById('consol-show-cost').checked; const showRemarks=document.getElementById('consol-show-remarks').checked; const rows=[]; data.history.forEach(h=>{ const m=byMachineNo(h.machineNo); const p=byPart(h.itemCode); const next=h.nextChange?fmtDate(h.nextChange):''; const rep=h.date?fmtDate(h.date):''; if(upOnly && !next) return; rows.push({machineNo:h.machineNo,machineName:m.machineName||'',make:m.make||'',itemCode:h.itemCode||'',spec:(h.spec||p.spec||''),date:rep,next:next,life:`${h.lifeValue||''} ${h.lifeUnit||''}`.trim(),cost:(h.cost||p.cost||''),status:h.status||'',remarks:h.remarks||''}); }); rows.sort((a,b)=> (sortK==='next'? (a.next||'').localeCompare(b.next||'') : (a.date||'').localeCompare(b.date||'')) ); const cols=["Machine No","Machine Name","Make","Item Code","Specification","Replacement Date","Next Change","Life"]; if(showCost) cols.push("Cost (₹)"); cols.push("Status"); if(showRemarks) cols.push("Remarks"); tblC.tHead.innerHTML='<tr>'+cols.map(c=>`<th>${c}</th>`).join('')+'</tr>'; tblC.tBodies[0].innerHTML=rows.map(r=>{ const arr=[r.machineNo,r.machineName,r.make,r.itemCode,r.spec,r.date,r.next,r.life]; if(showCost) arr.push(r.cost); arr.push(`<span class='status ${r.status||''}'>${r.status||''}</span>`); if(showRemarks) arr.push(r.remarks); return '<tr>'+arr.map(v=>`<td>${v||''}</td>`).join('')+'</tr>'; }).join(''); tblC.dataset.csv = JSON.stringify({cols,rows}); }
+btnBuildConsol.onclick=buildConsolidated; btnExportConsol.onclick=()=>{ const p=JSON.parse(tblC.dataset.csv||'{}'); if(!p.cols){ alert('Build the list first.'); return; } const rows=[p.cols].concat(p.rows.map(r=>[r.machineNo,r.machineName,r.make,r.itemCode,r.spec,r.date,r.next,r.life, ...(p.cols.includes('Cost (₹)')?[r.cost]:[]), r.status, ...(p.cols.includes('Remarks')?[r.remarks]:[])])); download('Consolidated_List.csv', toCSV(rows), 'text/csv'); };
+
+/* --------- Calendar & Ack --------- */
+const calYear=document.getElementById('cal-year'); calYear.value=new Date().getFullYear(); const calWrap=document.getElementById('calendar'); const btnPrevYear=document.getElementById('btn-prev-year'); const btnNextYear=document.getElementById('btn-next-year');
+btnPrevYear.onclick=()=>{ calYear.value=Number(calYear.value)-1; buildCalendar(); };
+btnNextYear.onclick=()=>{ calYear.value=Number(calYear.value)+1; buildCalendar(); };
+function buildCalendar(){ const year=Number(calYear.value)||new Date().getFullYear(); calWrap.innerHTML=''; for(let m=0;m<12;m++){ const first=new Date(year,m,1); const daysInMonth=new Date(year,m+1,0).getDate(); const box=document.createElement('div'); box.className='month'; box.style.cssText='background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden'; box.innerHTML=`<h4 style="margin:0;padding:8px 10px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02))">${first.toLocaleString(undefined,{month:'long'})} ${year}</h4>`+`<div class='days' style='display:grid;grid-template-columns:repeat(7,1fr)'>`+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<div style='padding:6px 6px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line)'>${d}</div>`).join('')+Array.from({length:daysInMonth},(_,i)=>`<div class='day' data-date='${fmtDate(new Date(year,m,i+1))}' style='min-height:72px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px'><div style='text-align:right;font-size:11px;opacity:.7'>${i+1}</div></div>`).join('')+`</div>`; calWrap.appendChild(box);} const events=data.history.filter(h=>h.nextChange && !isNaN(new Date(h.nextChange)) && new Date(h.nextChange).getFullYear()===year); for(const ev of events){ const dSel=fmtDate(ev.nextChange); const cell=calWrap.querySelector(`.day[data-date='${dSel}']`); if(!cell) continue; const m=byMachineNo(ev.machineNo); const p=byPart(ev.itemCode); const eventEl=document.createElement('span'); eventEl.textContent=`${ev.machineNo}${m.machineName?(' — '+m.machineName):''} • ${ev.itemCode}`; eventEl.title=ev.spec||p.spec||''; eventEl.className='event'; eventEl.style.cssText='display:block;margin:3px 0;padding:3px 6px;border-left:3px solid var(--accent);background:rgba(96,165,250,.12);border:1px solid #1e3a8a;border-radius:6px;font-size:11px;cursor:pointer'; eventEl.addEventListener('click',()=>openAck(ev.id)); cell.appendChild(eventEl); } }
+
+/* --------- Ack --------- */
+const dlg=document.getElementById('ack-dialog'); const fMachineNoA=document.getElementById('ack-machineNo'); const fMachineNameA=document.getElementById('ack-machineName'); const fItemCodeA=document.getElementById('ack-itemCode'); const fSpecA=document.getElementById('ack-spec'); const fDoneDate=document.getElementById('ack-doneDate'); const fCostA=document.getElementById('ack-cost'); const fLifeValueA=document.getElementById('ack-lifeValue'); const fLifeUnitA=document.getElementById('ack-lifeUnit'); const fNextCustom=document.getElementById('ack-nextCustom'); const fRemarksA=document.getElementById('ack-remarks'); let currentAckId=null;
+function openAck(id){ const h=data.history.find(x=>x.id===id); if(!h) return; const m=byMachineNo(h.machineNo); const p=byPart(h.itemCode); fMachineNoA.value=h.machineNo; fMachineNameA.value=m.machineName||''; fItemCodeA.value=h.itemCode; fSpecA.value=h.spec||p.spec||''; const today=fmtDate(new Date()); fDoneDate.value=today; fCostA.value=(h.cost || p.cost || ''); fLifeValueA.value=(h.lifeValue || ''); fLifeUnitA.value=(h.lifeUnit || 'Months'); fNextCustom.value=h.nextChange?fmtDate(h.nextChange):''; fRemarksA.value=h.remarks||''; currentAckId=id; dlg.showModal(); }
+
+document.getElementById('ack-form').addEventListener('submit', (e)=>{ e.preventDefault(); const h=data.history.find(x=>x.id===currentAckId); if(!h){ dlg.close(); return; } const doneDate=fDoneDate.value; const lifeVal=Number(fLifeValueA.value||0); const lifeUnit=fLifeUnitA.value; const nextMode=(document.querySelector('input[name="nextMode"]:checked')||{}).value; let next=''; if(nextMode==='life'){ if(lifeVal>0){ next=computeNext(doneDate, lifeVal, lifeUnit); } else { alert('Enter Life Value or choose a Custom Next Change date.'); return; } } else if(fNextCustom.value){ next=fmtDate(fNextCustom.value); } h.date=fmtDate(doneDate); h.cost=Number(fCostA.value||0)||h.cost; h.status='Done'; h.remarks=fRemarksA.value; if(next){ const newRec={ id: crypto.randomUUID(), date:'', machineNo:h.machineNo, itemCode:h.itemCode, spec:h.spec, cost:h.cost, lifeValue:lifeVal||h.lifeValue, lifeUnit:lifeUnit||h.lifeUnit, nextChange: next, status:'Scheduled', remarks:'' }; data.history.push(newRec); } saveData(data); buildCalendar(); buildConsolidated(); buildHistoryTable(); buildSchedule(); buildMailSchedule(); dlg.close(); });
+
+/* --------- Backup --------- */
+const btnDownload=document.getElementById('btn-download-json'); const inputRestore=document.getElementById('file-restore'); const btnRestore=document.getElementById('btn-restore'); const btnAddSample=document.getElementById('btn-add-sample'); const btnClearAll=document.getElementById('btn-clear-all'); const debug=document.getElementById('debug');
+function refreshDebug(){ debug.textContent=JSON.stringify(data,null,2) }
+btnDownload.onclick=()=> download('mmr_backup.json', JSON.stringify(data,null,2), 'application/json');
+btnRestore.onclick=()=>{ const f=inputRestore.files && inputRestore.files[0]; if(!f){ alert('Choose a JSON file first.'); return; } const reader=new FileReader(); reader.onload=()=>{ try{ let obj=JSON.parse(reader.result); obj=migrate(obj); data=obj; saveData(data); onDataChange(); alert('Restore complete (migrated)'); }catch(e){ alert('Failed to parse JSON: '+e.message); } }; reader.readAsText(f); };
+btnAddSample.onclick=()=>{ if(!data.machines.length){ data.machines.push({machineNo:'CA04M11', machineName:'Machining Centre-1', make:'Howa'}); } if(!data.parts.length){ data.parts.push({itemCode:'1400226191', spec:'APC Cam lever', cost:45000}); } if(!data.history.length){ data.history.push({id:crypto.randomUUID(), date:'2025-08-25', machineNo:'CA04M11', itemCode:'1400226191', spec:'APC Cam lever', cost:45000, lifeValue:1, lifeUnit:'Months', nextChange:'2025-09-25', status:'Scheduled', remarks:'Seed'}); } saveData(data); onDataChange(); alert('Sample loaded'); };
+btnClearAll.onclick=()=>{ if(confirm('Clear all data?')){ data={machines:[],parts:[],history:[]}; saveData(data); onDataChange(); }};
+function assignIdsIfMissing(){ data.history.forEach(h=>{ if(!h.id){ try{ h.id=crypto.randomUUID(); }catch{ h.id='id-'+Math.random().toString(36).slice(2); } } }) }
+function onDataChange(){ refreshMasters(); refreshMachineSelect(); buildHistoryTable(); buildMachinesTable(); buildPartsTable(); buildCards(); buildConsolidated(); buildCalendar(); buildSchedule(); buildMailSchedule(); refreshDebug(); }
+assignIdsIfMissing(); onDataChange();
+</script>
+</body>
+</html>

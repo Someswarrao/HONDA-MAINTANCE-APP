@@ -1,0 +1,41 @@
+{
+  "machines": [
+    {
+      "machineNo": "CA04M11",
+      "machineName": "Machining Centre-1",
+      "make": "Howa"
+    },
+    {
+      "machineNo": "CA04M07",
+      "machineName": "2-Way Fine Boring Machine-1",
+      "make": "Sakurai"
+    }
+  ],
+  "parts": [
+    {
+      "itemCode": "1400226191",
+      "spec": "APC Cam lever",
+      "cost": 45000
+    },
+    {
+      "itemCode": "1400220870",
+      "spec": "HOWA X axis LM guide",
+      "cost": 680000
+    }
+  ],
+  "history": [
+    {
+      "id": "h-1",
+      "date": "2025-08-25",
+      "machineNo": "CA04M11",
+      "itemCode": "1400226191",
+      "spec": "APC Cam lever",
+      "cost": 45000,
+      "lifeValue": 1,
+      "lifeUnit": "Months",
+      "nextChange": "2025-09-25",
+      "status": "Scheduled",
+      "remarks": "Trail"
+    }
+  ]
+}
