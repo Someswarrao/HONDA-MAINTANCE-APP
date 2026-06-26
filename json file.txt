@@ -1,0 +1,707 @@
+{
+  "machines": [
+    {
+      "machineNo": "Milling Machine  - 1 ",
+      "machineName": "CA04M01",
+      "make": "Howa"
+    },
+    {
+      "machineNo": "Milling Machine  - 2",
+      "machineName": "CA04M02",
+      "make": "Howa"
+    },
+    {
+      "machineNo": "Cubic  Machine -1 ",
+      "machineName": "CA04M03",
+      "make": "Sakurai"
+    },
+    {
+      "machineNo": "Cubic  Machine - 2 ",
+      "machineName": "CA04M04",
+      "make": "Sakurai"
+    },
+    {
+      "machineNo": "Cubic  Machine - 3",
+      "machineName": "CA04M05",
+      "make": "Sakurai"
+    },
+    {
+      "machineNo": "Cubic  Machine - 4",
+      "machineName": "CA04M06",
+      "make": "Sakurai"
+    },
+    {
+      "machineNo": "2-Way Fine Boring Machine - 1 ",
+      "machineName": "CA04M07",
+      "make": "Sakurai"
+    },
+    {
+      "machineNo": "2-Way Fine Boring Machine - 2 ",
+      "machineName": "CA04M08",
+      "make": "Sakurai"
+    },
+    {
+      "machineNo": "MID- Washing Machine-1",
+      "machineName": "CA04M09",
+      "make": "Kelleys"
+    },
+    {
+      "machineNo": "MID - Washing Machine-2",
+      "machineName": "CA04M10",
+      "make": "Kelleys"
+    },
+    {
+      "machineNo": "Machining Centre-1",
+      "machineName": "CA04M11",
+      "make": "Howa"
+    },
+    {
+      "machineNo": "Machining Centre-2",
+      "machineName": "CA04M12",
+      "make": "Howa"
+    },
+    {
+      "machineNo": "Machining Centre-3",
+      "machineName": "CA04M13",
+      "make": "Howa"
+    },
+    {
+      "machineNo": "Machining Centre-4",
+      "machineName": "CA04M14",
+      "make": "Howa"
+    },
+    {
+      "machineNo": "Machining Centre-5",
+      "machineName": "CA04M15",
+      "make": "Howa"
+    },
+    {
+      "machineNo": "Machining Centre-6",
+      "machineName": "CA04M16",
+      "make": "Howa"
+    },
+    {
+      "machineNo": "Machining Centre-7",
+      "machineName": "CA04M17",
+      "make": "Howa"
+    },
+    {
+      "machineNo": "Machining Centre-8",
+      "machineName": "CA04M18",
+      "make": "Howa"
+    },
+    {
+      "machineNo": "Machining Centre Automation - A Line",
+      "machineName": "CH04M13",
+      "make": "Felsomat"
+    },
+    {
+      "machineNo": "Machining Centre Automation - B Line",
+      "machineName": "CH04M14",
+      "make": "Felsomat"
+    },
+    {
+      "machineNo": "Robotic Washing Machine-1",
+      "machineName": "CA04M21",
+      "make": "Tomita"
+    },
+    {
+      "machineNo": "Robotic Washing Machine-2",
+      "machineName": "CA04M22",
+      "make": "Tomita"
+    },
+    {
+      "machineNo": "Plug Pressing Machine",
+      "machineName": "CA04M30",
+      "make": "Integrated System "
+    },
+    {
+      "machineNo": "Leaktest Machine -1",
+      "machineName": "CA04M24",
+      "make": "U-Tec"
+    },
+    {
+      "machineNo": "Leaktest Machine -2",
+      "machineName": "CA04M25",
+      "make": "U-Tec"
+    },
+    {
+      "machineNo": "Machining Centre-9",
+      "machineName": "CA04M31",
+      "make": "Howa"
+    },
+    {
+      "machineNo": "Machining Centre-10",
+      "machineName": "CA04M32",
+      "make": "Howa"
+    },
+    {
+      "machineNo": "Machining Centre-11",
+      "machineName": "CA04M28",
+      "make": "Howa"
+    },
+    {
+      "machineNo": "Machining Centre-12",
+      "machineName": "CA04M29",
+      "make": "Howa"
+    },
+    {
+      "machineNo": "Machining Centre - 1",
+      "machineName": "CH04M01",
+      "make": "Makino "
+    },
+    {
+      "machineNo": "Machining Centre - 2",
+      "machineName": "CH04M02",
+      "make": "Makino "
+    },
+    {
+      "machineNo": "Machining Centre - 3",
+      "machineName": "CH04M03",
+      "make": "Makino "
+    },
+    {
+      "machineNo": "Machining Centre - 4",
+      "machineName": "CH04M04",
+      "make": "Makino "
+    },
+    {
+      "machineNo": "Machining Centre - 5",
+      "machineName": "CH04M05",
+      "make": "Makino "
+    },
+    {
+      "machineNo": "Machining Centre - 6",
+      "machineName": "CH04M06",
+      "make": "Makino "
+    },
+    {
+      "machineNo": "Machining Centre - 7",
+      "machineName": "CH04M07",
+      "make": "Makino "
+    },
+    {
+      "machineNo": "Machining Centre - 8",
+      "machineName": "CH04M08",
+      "make": "Makino "
+    },
+    {
+      "machineNo": "Machining Centre - 9",
+      "machineName": "CH04M09",
+      "make": "Makino "
+    },
+    {
+      "machineNo": "Machining Centre - 10",
+      "machineName": "CH04M10",
+      "make": "Makino "
+    },
+    {
+      "machineNo": "Machining Centre - 11",
+      "machineName": "CH04M11",
+      "make": "Makino "
+    },
+    {
+      "machineNo": "Machining Centre - 12",
+      "machineName": "CH04M12",
+      "make": "Makino "
+    },
+    {
+      "machineNo": "Fine Boring Machine",
+      "machineName": "CH04M15",
+      "make": "Nissin"
+    },
+    {
+      "machineNo": "Mid Washing",
+      "machineName": "CH04M16",
+      "make": "Kelleys"
+    },
+    {
+      "machineNo": "Leak Test Machine",
+      "machineName": "CH04M17",
+      "make": "U-Tec"
+    },
+    {
+      "machineNo": "Valve Seat & Guide Press Machine",
+      "machineName": "CH04M18",
+      "make": "U-Tec"
+    },
+    {
+      "machineNo": "Chamfering & Reaming",
+      "machineName": "CH04M19",
+      "make": "Nissin"
+    },
+    {
+      "machineNo": "Robotic Final Washing M/C",
+      "machineName": "CH04M20",
+      "make": "Tomita"
+    },
+    {
+      "machineNo": "Circlip Press Machine",
+      "machineName": "CH04M21",
+      "make": "Syscon"
+    },
+    {
+      "machineNo": "Cotter Press Machine",
+      "machineName": "CH04M22",
+      "make": "Syscon"
+    },
+    {
+      "machineNo": "Valve Leak Test Machine",
+      "machineName": "CH04M23",
+      "make": "Syscon"
+    },
+    {
+      "machineNo": "Automation for Leak test machine",
+      "machineName": "CH04M24",
+      "make": "CNC India"
+    },
+    {
+      "machineNo": "Automation for Robotic Washing machine",
+      "machineName": "CH04M25",
+      "make": "CNC India"
+    },
+    {
+      "machineNo": "Thread Rolling Machine",
+      "machineName": "CS04M01",
+      "make": "MTE"
+    },
+    {
+      "machineNo": "Gantry For Thread Rolling Machine",
+      "machineName": "CS04M02",
+      "make": "Felsomat"
+    },
+    {
+      "machineNo": "Spline Rolling Machine",
+      "machineName": "CS04M03",
+      "make": "NHK"
+    },
+    {
+      "machineNo": "Key Way Milling Machine",
+      "machineName": "CS04M04",
+      "make": "Fanuc"
+    },
+    {
+      "machineNo": "HFQ Induction Hardening Machine-1",
+      "machineName": "CS04M05",
+      "make": "Inductotherm"
+    },
+    {
+      "machineNo": "HFQ Induction Hardening Machine-2",
+      "machineName": "CS04M06",
+      "make": "Inductotherm"
+    },
+    {
+      "machineNo": "Cylindrical Grinding Machine-1",
+      "machineName": "CS04M07",
+      "make": "Shigiya"
+    },
+    {
+      "machineNo": "Cylindrical Grinding Machine-2",
+      "machineName": "CS04M08",
+      "make": "Shigiya"
+    },
+    {
+      "machineNo": "Cylindrical Grinding Machine-3",
+      "machineName": "CS04M09",
+      "make": "Shigiya"
+    },
+    {
+      "machineNo": "Cylindrical Grinding Machine-4",
+      "machineName": "CS04M10",
+      "make": "Shigiya"
+    },
+    {
+      "machineNo": "Gantry For Grinding  Machine-1",
+      "machineName": "CS04M11",
+      "make": "Felsomat"
+    },
+    {
+      "machineNo": "Gantry For Grinding  Machine-2",
+      "machineName": "CS04M12",
+      "make": "Felsomat"
+    },
+    {
+      "machineNo": "Fine Boring Machine-1",
+      "machineName": "CS04M13",
+      "make": "Muratec"
+    },
+    {
+      "machineNo": "Fine Boring Machine-2",
+      "machineName": "CS04M14",
+      "make": "Muratec"
+    },
+    {
+      "machineNo": "Washing Machine",
+      "machineName": "CY04M10",
+      "make": "Kelleys"
+    },
+    {
+      "machineNo": "Pin Press Machine",
+      "machineName": "CS04M16",
+      "make": "U-Tec"
+    },
+    {
+      "machineNo": "Caulking Machine",
+      "machineName": "CS04M17",
+      "make": "Hind Hydraulics"
+    },
+    {
+      "machineNo": "Bearing Press Machine",
+      "machineName": "CS04M22",
+      "make": "U-Tec"
+    },
+    {
+      "machineNo": "Machining Centre -1",
+      "machineName": "CY04M01",
+      "make": "Makino"
+    },
+    {
+      "machineNo": "Machining Centre -2",
+      "machineName": "CY04M02",
+      "make": "Makino"
+    },
+    {
+      "machineNo": "Machining Centre -3",
+      "machineName": "CY04M03",
+      "make": "Makino"
+    },
+    {
+      "machineNo": "Machining Centre -4",
+      "machineName": "CY04M04",
+      "make": "Makino"
+    },
+    {
+      "machineNo": "Machining Centre -5",
+      "machineName": "CY04M05",
+      "make": "Makino"
+    },
+    {
+      "machineNo": "Machining Centre -6",
+      "machineName": "CY04M06",
+      "make": "Makino"
+    },
+    {
+      "machineNo": "Machining Centre ",
+      "machineName": "",
+      "make": ""
+    },
+    {
+      "machineNo": "Automation - LH",
+      "machineName": "CY04M07",
+      "make": "Felsomat"
+    },
+    {
+      "machineNo": "Vertical Fine Boring(Rough & Fine)",
+      "machineName": "CY04M08",
+      "make": "Nissin"
+    },
+    {
+      "machineNo": "Leak Testing Machine",
+      "machineName": "CY04M11",
+      "make": "Syscon"
+    },
+    {
+      "machineNo": "Honing Machine",
+      "machineName": "CY04M12",
+      "make": "Fuji"
+    },
+    {
+      "machineNo": "Robotic Automation for Honing m/c",
+      "machineName": "CY04M13",
+      "make": "Fanuc"
+    },
+    {
+      "machineNo": "Winding m/c-1",
+      "machineName": "ST1M01",
+      "make": "Taga"
+    },
+    {
+      "machineNo": "Winding m/c-2",
+      "machineName": "ST1M02",
+      "make": "Taga"
+    },
+    {
+      "machineNo": "Teeth coupling",
+      "machineName": "ST1M03",
+      "make": "Denso"
+    },
+    {
+      "machineNo": "Fusing",
+      "machineName": "ST1M04",
+      "make": "Taga"
+    },
+    {
+      "machineNo": "Furnace",
+      "machineName": "ST1M05",
+      "make": "E-Com"
+    },
+    {
+      "machineNo": "Stator-QA",
+      "machineName": "ST1M06",
+      "make": "Denso"
+    },
+    {
+      "machineNo": "Rotor boss & collar press",
+      "machineName": "RT1M01",
+      "make": "Denso"
+    },
+    {
+      "machineNo": "Balancing",
+      "machineName": "RT1M02",
+      "make": "Kokusai"
+    },
+    {
+      "machineNo": "Magnetiser",
+      "machineName": "RT1M03",
+      "make": "Denso"
+    }
+  ],
+  "parts": [
+    {
+      "itemCode": "1400241619",
+      "spec": "X AXIS LM  HOWA MBN GUIDE SRG45LC2SSC0+1605LP-II THK",
+      "cost": 253700,
+      "vendor": "PREMIER INDUSTRIAL SOLUTIONS",
+      "vendorEmail": "amiy@premierbearing.co.in",
+      "vendorPhone": "9909547965"
+    },
+    {
+      "itemCode": "1400241018",
+      "spec": "Y-AXIS LM HOWA MBN  GUIDE SRG45LV2SSC0S+1220LP-II THK",
+      "cost": 289100,
+      "vendor": "PREMIER INDUSTRIAL SOLUTIONS",
+      "vendorEmail": "amiy@premierbearing.co.in",
+      "vendorPhone": "9909547965"
+    },
+    {
+      "itemCode": "1400241019",
+      "spec": "Z AXIS LM HOWA MBN  GUIDE SRG45LV2SSC0S+1035LP-II THK",
+      "cost": 265618,
+      "vendor": "PREMIER INDUSTRIAL SOLUTIONS",
+      "vendorEmail": "amiy@premierbearing.co.in",
+      "vendorPhone": "9909547965"
+    },
+    {
+      "itemCode": "1400220870",
+      "spec": "X & Z axis LM HOWA MJN 630 SRN35LC4KKHHC0+2640LP-II THK-GK",
+      "cost": 144000,
+      "vendor": "PREMIER INDUSTRIAL SOLUTIONS",
+      "vendorEmail": "amiy@premierbearing.co.in",
+      "vendorPhone": "9909547965"
+    },
+    {
+      "itemCode": "1400220871",
+      "spec": "Y AXIS  LM HOWA MJN 630 SRN35R4SSCOS+1840-II THK-GK",
+      "cost": 12000,
+      "vendor": "PREMIER INDUSTRIAL SOLUTIONS",
+      "vendorEmail": "amiy@premierbearing.co.in",
+      "vendorPhone": "9909547965"
+    },
+    {
+      "itemCode": "1400226192",
+      "spec": "APC CAM",
+      "cost": 60000,
+      "vendor": "SC machinary",
+      "vendorEmail": "Manish@scmachinary.in",
+      "vendorPhone": "9810126119"
+    },
+    {
+      "itemCode": "1400142887",
+      "spec": "APC Drive plate",
+      "cost": 60000,
+      "vendor": "SC machinary",
+      "vendorEmail": "Manish@scmachinary.in",
+      "vendorPhone": "9810126119"
+    },
+    {
+      "itemCode": "1400156714",
+      "spec": "APC Gear box",
+      "cost": 120000,
+      "vendor": "SC machinary",
+      "vendorEmail": "Manish@scmachinary.in",
+      "vendorPhone": "9810126119"
+    },
+    {
+      "itemCode": "1400226191",
+      "spec": "APC Lever",
+      "cost": 25000,
+      "vendor": "SC machinary",
+      "vendorEmail": "Manish@scmachinary.in",
+      "vendorPhone": "9036482897"
+    },
+    {
+      "itemCode": "1400164809",
+      "spec": "REDUCTION GEAR J3 007-0593-000 FOR -AXIS",
+      "cost": 233758.3,
+      "vendor": "Tomita",
+      "vendorEmail": "Anup Kumar <anupkumar@tomitaindia.co.in>",
+      "vendorPhone": "9560102218"
+    },
+    {
+      "itemCode": "1400200779",
+      "spec": "REDUCTION GEAR J5 007-0595-000,FOR AXIS MAKE-NACHI",
+      "cost": 195153.8,
+      "vendor": "Tomita",
+      "vendorEmail": "Anup Kumar <anupkumar@tomitaindia.co.in>",
+      "vendorPhone": "9560102218"
+    },
+    {
+      "itemCode": "1400211956",
+      "spec": "REDUCTION GEAR J6 ,KP-ZR-094",
+      "cost": 190468,
+      "vendor": "Tomita",
+      "vendorEmail": "Anup Kumar <anupkumar@tomitaindia.co.in>",
+      "vendorPhone": "9560102218"
+    },
+    {
+      "itemCode": "1400138078",
+      "spec": "Seal ",
+      "cost": 45500,
+      "vendor": "Tomita",
+      "vendorEmail": "Anup Kumar <anupkumar@tomitaindia.co.in>",
+      "vendorPhone": "9560102218"
+    },
+    {
+      "itemCode": "1400218257",
+      "spec": "cover plate",
+      "cost": 30800.9,
+      "vendor": "Tomita",
+      "vendorEmail": "Anup Kumar <anupkumar@tomitaindia.co.in>",
+      "vendorPhone": "9560102218"
+    },
+    {
+      "itemCode": "1400137756",
+      "spec": "Motor J3",
+      "cost": 103812.2,
+      "vendor": "Tomita",
+      "vendorEmail": "Anup Kumar <anupkumar@tomitaindia.co.in>",
+      "vendorPhone": "9560102218"
+    },
+    {
+      "itemCode": "1400155926",
+      "spec": "Motor J6",
+      "cost": 101350.8,
+      "vendor": "Tomita",
+      "vendorEmail": "Anup Kumar <anupkumar@tomitaindia.co.in>",
+      "vendorPhone": "9560102218"
+    },
+    {
+      "itemCode": "1400193415",
+      "spec": "Nozzel ",
+      "cost": 195153.8,
+      "vendor": "Tomita",
+      "vendorEmail": "Anup Kumar <anupkumar@tomitaindia.co.in>",
+      "vendorPhone": "9560102218"
+    },
+    {
+      "itemCode": "1400239445",
+      "spec": "Harness",
+      "cost": 190468,
+      "vendor": "Tomita",
+      "vendorEmail": "Anup Kumar <anupkumar@tomitaindia.co.in>",
+      "vendorPhone": "9560102218"
+    },
+    {
+      "itemCode": "1400229339",
+      "spec": "HP pump ",
+      "cost": 233758.3,
+      "vendor": "Tomita",
+      "vendorEmail": "Anup Kumar <anupkumar@tomitaindia.co.in>",
+      "vendorPhone": "9560102218"
+    },
+    {
+      "itemCode": "1400236602",
+      "spec": "BEARING NN3014KC1NAP4 NISSIN",
+      "cost": 60000,
+      "vendor": "Durga bearing ",
+      "vendorEmail": "Gagan Belli <mktgban@durgabrgs.com>",
+      "vendorPhone": "9731054181"
+    },
+    {
+      "itemCode": "1400236603",
+      "spec": "BEARING 562014/GNP44 NISSIN ",
+      "cost": 60000,
+      "vendor": "Durga bearing ",
+      "vendorEmail": "Gagan Belli <mktgban@durgabrgs.com>",
+      "vendorPhone": "9731054181"
+    },
+    {
+      "itemCode": "1400236604",
+      "spec": "BEARING NN3012KC1NAP5 NISSIN",
+      "cost": 60000,
+      "vendor": "Durga bearing ",
+      "vendorEmail": "Gagan Belli <mktgban@durgabrgs.com>",
+      "vendorPhone": "9731054181"
+    },
+    {
+      "itemCode": "1400085812",
+      "spec": "CG1LA25-360Z",
+      "cost": 60000,
+      "vendor": "Durga bearing ",
+      "vendorEmail": "Gagan Belli <mktgban@durgabrgs.com>",
+      "vendorPhone": "9731054181"
+    },
+    {
+      "itemCode": "1400001152",
+      "spec": "IE6 Servo motor",
+      "cost": 95000,
+      "vendor": "Fanuc",
+      "vendorEmail": "xyz@fanuc.com",
+      "vendorPhone": "1234567890"
+    }
+  ],
+  "history": [
+    {
+      "id": "55601a67-93e3-4ee7-b06b-da717cfa69d1",
+      "date": "2023-05-01",
+      "machineNo": "Milling Machine  - 1 ",
+      "itemCode": "1400241619",
+      "spec": "X AXIS LM  HOWA MBN GUIDE SRG45LC2SSC0+1605LP-II THK",
+      "cost": 253700,
+      "lifeValue": 5,
+      "lifeUnit": "Years",
+      "nextChange": "2028-05-01",
+      "status": "Done",
+      "remarks": "May shutdown 2023"
+    },
+    {
+      "id": "f9e71cdf-0b8d-4b74-94af-20047f0ed636",
+      "date": "2023-05-01",
+      "machineNo": "Milling Machine  - 1 ",
+      "itemCode": "1400241019",
+      "spec": "Z AXIS LM HOWA MBN  GUIDE SRG45LV2SSC0S+1035LP-II THK",
+      "cost": 265618,
+      "lifeValue": 5,
+      "lifeUnit": "Years",
+      "nextChange": "2028-05-01",
+      "status": "Done",
+      "remarks": "Mayshutdown"
+    },
+    {
+      "id": "a5841d46-ab9f-4c26-a83d-b3920fefe99f",
+      "date": "2023-05-01",
+      "machineNo": "Milling Machine  - 2",
+      "itemCode": "1400241619",
+      "spec": "X AXIS LM  HOWA MBN GUIDE SRG45LC2SSC0+1605LP-II THK",
+      "cost": 253700,
+      "lifeValue": 5,
+      "lifeUnit": "Years",
+      "nextChange": "2028-05-01",
+      "status": "Done",
+      "remarks": "Mayshutdown "
+    },
+    {
+      "id": "6d87bcfe-2411-40e5-b3f1-fd9313bc7947",
+      "date": "2025-06-01",
+      "machineNo": "Milling Machine  - 2",
+      "itemCode": "1400241018",
+      "spec": "Y-AXIS LM HOWA MBN  GUIDE SRG45LV2SSC0S+1220LP-II THK",
+      "cost": 289100,
+      "lifeValue": 5,
+      "lifeUnit": "Years",
+      "nextChange": "2030-06-01",
+      "status": "Done",
+      "remarks": "Break down based replaced "
+    }
+  ]
+}
